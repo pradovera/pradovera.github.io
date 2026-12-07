@@ -45,13 +45,12 @@
 %	COLOURS
 %----------------------------------------------------------------------------------------
 
-\usepackage[usenames, dvipsnames]{xcolor} % Required for specifying colours by name
+\usepackage[dvipsnames]{xcolor} % Required for specifying colours by name
 
 %----------------------------------------------------------------------------------------
 %	FONTS
 %----------------------------------------------------------------------------------------
 
-\usepackage[utf8]{inputenc} % Required for inputting international characters
 \usepackage[T1]{fontenc} % Output font encoding for international characters
 
 \usepackage{ebgaramond} % Use the EB Garamond font with a reduced bold weight
@@ -63,33 +62,92 @@
 \usepackage{sectsty} % Allows changing the font options for sections in a document
 
 \sectionfont{\fontsize{14.5pt}{18pt}\selectfont} % Set font options for sections
-\subsectionfont{\bf} % Set font options for subsections
+\subsectionfont{\bfseries} % Set font options for subsections
 \subsubsectionfont{\mdseries\upshape\bfseries\normalsize} % Set font options for subsubsections
 
-\newcommand{\startseclist}{\noindent}
 
 %----------------------------------------------------------------------------------------
 %	MARGIN YEARS
 %----------------------------------------------------------------------------------------
 
-\newenvironment{absolutelynopagebreak}
-  {\par\nobreak\vfil\penalty0\vfilneg
-   \vtop\bgroup}
-  {\par\xdef\tpd{\the\prevdepth}\egroup
-   \prevdepth=\tpd}
+% Usage:
+%   \years{2019}{Single entry.}
+%   \begin{yeargroup}{2020}
+%     \item First entry of the year.
+%     \item Second entry.
+%   \end{yeargroup}
+%   \subyear{2018}{Indented sub-entry, e.g. a course under a teaching position.}
+% The bracket spans from the first line of the first item to the first line of
+% the last item, so a one-item group looks exactly like the old \years.
+% A group is never split across pages.
 
 \usepackage{tikz}
-\usepackage{marginnote} % Required to output text in the margin
-\newlength{\tikzbracketshift}\setlength{\tikzbracketshift}{-1mm}
-\newlength{\tikzbracketwidth}\setlength{\tikzbracketwidth}{.75mm}
-\newlength{\tikzbracketheight}\setlength{\tikzbracketheight}{3.75mm}
-\newcommand{\years}[1]{\strut\marginnote{{\scriptsize #1}~~\raisebox{\tikzbracketshift}{\tikz \draw (\tikzbracketwidth,0) -- (0,0) -- (0,\tikzbracketheight) -- (\tikzbracketwidth,\tikzbracketheight);}}}
-\newcommand{\yearsplus}[1]{\strut\marginnote{{\scriptsize #1}~~\raisebox{\tikzbracketshift}{\tikz \draw (0,0) -- (0,\tikzbracketheight) -- (\tikzbracketwidth,\tikzbracketheight);}}}
-\newcommand{\yearszero}{}%\strut\marginnote{\raisebox{\tikzbracketshift}{\tikz \draw (0,0) -- (0,\tikzbracketheight);}}}
-\newcommand{\yearsminus}{\strut\marginnote{\raisebox{\tikzbracketshift}{\tikz \draw (\tikzbracketwidth,0) -- (0,0) -- (0,\tikzbracketheight);}}}
-\newcommand{\yyears}[1]{\strut\marginnote{{\scriptsize #1~}$($}\hspace{2mm}}
-\setlength{\marginparsep}{0pt} % Move the margin content closer to the text
-\reversemarginpar % Margin text to be output into the left margin instead of the default right margin
+\newlength{\cvbracketwidth}  \setlength{\cvbracketwidth}{.75mm}  % length of the bracket's horizontal ticks
+\newlength{\cvbrackettop}    \setlength{\cvbrackettop}{2.75mm}   % top of bracket, above the first baseline
+\newlength{\cvbracketbottom} \setlength{\cvbracketbottom}{1mm}   % bottom of bracket, below the last anchor baseline
+
+\ExplSyntaxOn
+\seq_new:N \l__cv_items_seq
+\box_new:N \l__cv_group_box
+\box_new:N \l__cv_last_box
+\dim_new:N \l__cv_span_dim
+\dim_new:N \g__cv_lastdepth_dim
+
+% year label + bracket, right-aligned against the left edge of the text block
+\cs_new_protected:Npn \__cv_label:n #1
+  {
+    \hbox_overlap_left:n
+      {
+        { \scriptsize #1 } ~~
+        \tikz[baseline=0pt] \draw
+          (\cvbracketwidth, -\l__cv_span_dim-\cvbracketbottom) -- (0pt, -\l__cv_span_dim-\cvbracketbottom)
+          -- (0pt, \cvbrackettop) -- (\cvbracketwidth, \cvbrackettop);
+      }
+  }
+
+% typeset the items in \l__cv_items_seq as one unbreakable block with label #1
+\cs_new_protected:Npn \__cv_group:n #1
+  {
+    \par
+    \seq_get_right:NN \l__cv_items_seq \l_tmpa_tl
+    % \everypar{}: don't let a preceding heading's \@afterheading hook act inside the boxes
+    \vbox_set_top:Nn \l__cv_last_box { \everypar{} \l_tmpa_tl \par }
+    \vbox_set_top:Nn \l__cv_group_box
+      { \everypar{} \seq_use:Nn \l__cv_items_seq { \par } \par \dim_gset:Nn \g__cv_lastdepth_dim { \prevdepth } }
+    \dim_set:Nn \l__cv_span_dim { \box_dp:N \l__cv_group_box - \box_dp:N \l__cv_last_box }
+    \group_begin:
+      \skip_set:Nn \leftskip { 0pt } \dim_set:Nn \parindent { 0pt }
+      \noindent \__cv_label:n {#1} \box_use_drop:N \l__cv_group_box \par
+    \group_end:
+    % restore the depth of the group's last line, so the next entry gets normal baselineskip
+    \prevdepth = \g__cv_lastdepth_dim
+  }
+
+\NewDocumentEnvironment{yeargroup}{m +b}
+  {
+    \seq_set_split:Nnn \l__cv_items_seq { \item } {#2}
+    \seq_pop_left:NN \l__cv_items_seq \l_tmpa_tl % drop whatever precedes the first \item
+    \__cv_group:n {#1}
+  }{}
+
+\NewDocumentCommand{\years}{mm}
+  {
+    \seq_clear:N \l__cv_items_seq
+    \seq_put_right:Nn \l__cv_items_seq {#2}
+    \__cv_group:n {#1}
+  }
+\ExplSyntaxOff
+
+% sub-entry with a "(" marker, slightly indented (replaces the old \yyears + \marginparsep hack)
+\newcommand{\subyear}[2]{%
+  \par\leavevmode\llap{{\scriptsize #1~}$($\hspace{\dimexpr1em-3mm\relax}}\hspace*{3mm}#2\par}
+
+% right-aligned "Advisor: ..." that stays on the current line if it fits (TeXbook p.106 trick)
+\newcommand{\advisor}[1]{\unskip\nobreak\hfill\penalty50\hskip2em\hbox{}\nobreak\hfill Advisor: #1}
+
+% hanging indentation for all entries
+\setlength{\leftskip}{2em}
+\setlength{\parindent}{-1em}
 
 %----------------------------------------------------------------------------------------
 %	LINKS

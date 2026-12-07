@@ -22,10 +22,7 @@
 \documentclass[11pt]{article} % Default document font size
 
 \input{structure.tex} % Include the file specifying the document structure and styling
-\usepackage{scrextend}
 
-\leftskip=2em
-\parindent=-1em
 
 % Set PDF meta-information
 \hypersetup{
@@ -36,6 +33,9 @@
 %----------------------------------------------------------------------------------------
 \pagenumbering{gobble}
 
+% How my own name appears in author lists (e.g. \textbf{D. Pradovera})
+\newcommand{\me}{DP}
+
 \begin{document}
 
 %----------------------------------------------------------------------------------------
@@ -44,7 +44,7 @@
 
 \begin{minipage}[c]{.75\textwidth}
 {\huge\bfseries Davide Pradovera} % Name
-\bigskip\bigskip\medskip % Whitespace
+\bigskip\bigskip%\medskip % Whitespace
 
 Matematiska institutionen, office D1332 \\
 Albano hus 1, Stockholm University \\
@@ -54,10 +54,12 @@ Albano hus 1, Stockholm University \\
 Mobile: +46 73 678 28 72 % Mobile number
 \medskip % Whitespace
 
-Emails: \href{mailto:davide.pradovera@math.su.se}{davide.pradovera@math.su.se}\\ % Email address
-\phantom{Emails: }\href{mailto:davidepradovera@gmail.com}{davidepradovera@gmail.com}\\ % Email address
-\textsc{URLs}: \href{https://pradovera.github.io}{https://pradovera.github.io}\\ % Academic/personal website
-\phantom{\textsc{URLs}: }\href{https://orcid.org/0000-0003-0398-1580}{https://orcid.org/0000-0003-0398-1580}\\ % Academic/personal website
+\begin{tabular}{@{}l@{ }l}
+Emails: & \href{mailto:davide.pradovera@math.su.se}{davide.pradovera@math.su.se}\\
+        & \href{mailto:davidepradovera@gmail.com}{davidepradovera@gmail.com}\\
+\textsc{URLs}: & \href{https://pradovera.github.io}{https://pradovera.github.io}\\
+        & \href{https://orcid.org/0000-0003-0398-1580}{https://orcid.org/0000-0003-0398-1580}
+\end{tabular}
 \end{minipage}\hfill%
 \begin{minipage}[c]{.225\textwidth}
 \fbox{\includegraphics[width=4cm]{../images/profile}}
@@ -73,7 +75,7 @@ Nationality: Italian. % Nationality
 
 %------------------------------------------------
 
-\medskip % Whitespace between contact information and specific CV information
+% \medskip % Whitespace between contact information and specific CV information
 
 \section*{Current position}
 
@@ -89,7 +91,7 @@ Numerical mathematics for partial differential equations, approximation theory, 
 %	WORK EXPERIENCE
 %----------------------------------------------------------------------------------------
 
-\section*{Appointments held}\startseclist
+\section*{Appointments held}
 
 \years{2014--2017}{\emph{Special courses teacher}, Piacenza (IT).}
 
@@ -109,27 +111,24 @@ Numerical mathematics for partial differential equations, approximation theory, 
 %	EDUCATION
 %----------------------------------------------------------------------------------------
 
-\section*{Education}\startseclist
+\section*{Education}
 
 \years{2012--2015}{\textsc{BSc} in Applied Mathematics (\emph{cum laude}), Politecnico di Milano, Milan (IT).\\
-Thesis: ``A mathematical justification of the momentum operator in quantum mechanics''.\\
-\phantom{m}\hfill Advisor: Prof. M. Verri.}
+Thesis: ``A mathematical justification of the momentum operator in quantum mechanics''. \advisor{Prof. M. Verri.}}
 
 \years{2015--2017}{\textsc{MSc} in Computational Science and Engineering, EPFL, Lausanne (CH).\\
-Project: ``Implementation of smooth contact mechanics with the mortar method''.\\
-\phantom{m}\hfill Advisor: Prof. G. Anciaux.\\
-Project: ``Finite elements-based Pad\'e approximants for Helmholtz frequency response problems''.\hspace{9em}\phantom{m} \hfill Advisor: Prof. F. Nobile.\\
-Thesis: ``Randomized low-rank approximation of matrices and tensors''.\\
-\phantom{m}\hfill Advisor: Prof. D. Kressner.}
+Project: ``Implementation of smooth contact mechanics with the mortar method''. \advisor{Prof. G. Anciaux.}\\
+Project: ``Finite elements-based Pad\'e approximants for Helmholtz frequency response problems''.\advisor{Prof. F. Nobile.}\\
+Thesis: ``Randomized low-rank approximation of matrices and tensors''. \\\advisor{Prof. D. Kressner.}}
 
 \years{2017--2021}{\textsc{PhD} in Mathematics, EPFL, Lausanne (CH).\\
-Thesis: ``Model order reduction based on functional rational approximants for parametric PDEs with meromorphic structure''.\hspace{9em}\phantom{m} \hfill Advisor: Prof. F. Nobile.}
+Thesis: ``Model order reduction based on functional rational approximants for parametric PDEs with meromorphic structure''.\advisor{Prof. F. Nobile.}}
 
 %----------------------------------------------------------------------------------------
 %	GRANTS, HONOURS AND AWARDS
 %----------------------------------------------------------------------------------------
 
-\section*{Grants, honors, and awards}\startseclist
+\section*{Grants, honors, and awards}
 
 \years{2011}{3\textsuperscript{rd} place at the ``Hong Kong International Science Fair''.}
 
@@ -153,191 +152,194 @@ Thesis: ``Model order reduction based on functional rational approximants for pa
 
 \section*{Publications}
 
-\subsection*{Journal articles}\startseclist
+\subsection*{Journal articles}
 
-\years{2019}{F. Bonizzoni and DP, ``Distributed sampling for rational approximation of the acoustic scattering of an airfoil'', PAMM 19.}
+\years{2027}{\me, T. Frachon, and S. Zahedi, ``Accelerating droplet-laden Stokes flow simulations with hierarchical surrogate modeling'', Comput. Methods Appl. Mech. Eng. 464.}
 
-\yearsplus{2020}{F. Bonizzoni, F. Nobile, I. Perugia, and DP, ``Fast Least-Squares Pad\'e approximation of problems with normal operators and meromorphic structure'', Math. Comput. 89.}
+\begin{yeargroup}{2026}
+  \item \me, A. Borghi, L. Pieronek, and A. Kleefeld, ``Bifurcations in interior transmission eigenvalues: theory and computation'', SIAM J. Numer. Anal. 64.
+  \item \me, I. V. Gosea, and J. Heiland, ``Barycentric rational approximation for learning the index of a dynamical system from limited data'', J. Sci. Comp. 107.
+\end{yeargroup}
 
-\yearszero{F. Bonizzoni, F. Nobile, I. Perugia, and DP, ``Least-Squares Pad\'e approximation of parametric and stochastic Helmholtz maps'', Adv. Comput. Math. 46.}
+\begin{yeargroup}{2025}
+  \item \me, R. Hiptmair, and I. Perugia, ``Surrogate modeling of resonant behavior in scattering problems through adaptive rational approximation and sketching'', J. Sci. Comp. 104.
+  \item J. Heiland, I. V. Gosea, U. R\"omer, \me, H. Sreekumar, and S. Langer, ``Adaptive rational interpolation and higher-order SVD for low-rank tensor approximation in structural dynamics simulations'', 2025 ECC Proc.
+  \item \me, M. Nonino, and I. Perugia, ``Geometry-based approximation of waves in complex domains'', SIAM J. Appl. Math. 85.
+\end{yeargroup}
 
-\yearsminus{DP, ``Interpolatory minimal rational model order reduction of parametric problems lacking uniform inf-sup stability'', SIAM J. Numer. Anal. 58.}
+\begin{yeargroup}{2024}
+  \item \me{} and A. Borghi, ``Match-based solution of general parametric eigenvalue problems'', J. Comp. Phys. 519.
+  \item P. Huwiler, \me, and J. Schiffmann, ``Plug-and-play adaptive surrogate modeling of parametric nonlinear dynamics in frequency domain'', Int. J. Numer. Methods Eng. 125.
+\end{yeargroup}
 
-\yearsplus{2021}{F. Bonizzoni and DP, ``Shape optimization for a noise reduction problem by non-intrusive parametric reduced modeling'', Proc. WCCM-ECCOMAS2020.}
+\begin{yeargroup}{2023}
+  \item \me, ``Toward a certified greedy Loewner framework with minimal sampling'', Adv. Comput. Math. 49.
+  \item \me, ``Adaptive approximation of nonlinear eigenproblems by minimal rational interpolation'', PAMM 22.
+  \item F. Bonizzoni, \me, and M. Ruggeri, ``Rational-approximation-based model order reduction of Helmholtz frequency response problems with adaptive finite element snapshots'', Math. Eng. 5.
+\end{yeargroup}
 
-\yearszero{DP and F. Nobile, ``Frequency-domain non-intrusive greedy Model Order Reduction based on minimal rational approximation'', Sci. Comput. Electr. Eng. 36.}
+\years{2022}{\me{} and F. Nobile, ``A technique for non-intrusive greedy piecewise-rational model reduction of frequency response problems over wide frequency bands'', J. Math. Ind. 12.}
 
-\yearsminus{F. Nobile and DP, ``Non-intrusive double-greedy parametric model reduction by interpolation of frequency-domain rational surrogates'', ESAIM:M2AN 55.}
+\begin{yeargroup}{2021}
+  \item F. Nobile and \me, ``Non-intrusive double-greedy parametric model reduction by interpolation of frequency-domain rational surrogates'', ESAIM:M2AN 55.
+  \item \me{} and F. Nobile, ``Frequency-domain non-intrusive greedy Model Order Reduction based on minimal rational approximation'', Sci. Comput. Electr. Eng. 36.
+  \item F. Bonizzoni and \me, ``Shape optimization for a noise reduction problem by non-intrusive parametric reduced modeling'', Proc. WCCM-ECCOMAS2020.
+\end{yeargroup}
 
-\years{2022}{DP and F. Nobile, ``A technique for non-intrusive greedy piecewise-rational model reduction of frequency response problems over wide frequency bands'', J. Math. Ind. 12.}
+\begin{yeargroup}{2020}
+  \item \me, ``Interpolatory minimal rational model order reduction of parametric problems lacking uniform inf-sup stability'', SIAM J. Numer. Anal. 58.
+  \item F. Bonizzoni, F. Nobile, I. Perugia, and \me, ``Least-Squares Pad\'e approximation of parametric and stochastic Helmholtz maps'', Adv. Comput. Math. 46.
+  \item F. Bonizzoni, F. Nobile, I. Perugia, and \me, ``Fast Least-Squares Pad\'e approximation of problems with normal operators and meromorphic structure'', Math. Comput. 89.
+\end{yeargroup}
 
-\yearsplus{2023}{F. Bonizzoni, DP, and M. Ruggeri, ``Rational-approximation-based model order reduction of Helmholtz frequency response problems with adaptive finite element snapshots'', Math. Eng. 5.}
+\years{2019}{F. Bonizzoni and \me, ``Distributed sampling for rational approximation of the acoustic scattering of an airfoil'', PAMM 19.}
 
-\yearszero{DP, ``Adaptive approximation of nonlinear eigenproblems by minimal rational interpolation'', PAMM 22.}
-
-\yearsminus{DP, ``Toward a certified greedy Loewner framework with minimal sampling'', Adv. Comput. Math. 49.}
-
-\yearsplus{2024}{P. Huwiler, DP, and J. Schiffmann, ``Plug-and-play adaptive surrogate modeling of parametric nonlinear dynamics in frequency domain'', Int. J. Num. Meth. Eng. 125.}
-
-\yearsminus{DP and A. Borghi, ``Match-based solution of general parametric eigenvalue problems'', J. Comp. Phys. 519.}
-
-\yearsplus{2025}{DP, M. Nonino, and I. Perugia, ``Geometry-based approximation of waves in complex domains'', SIAM J. Appl. Math. 85.}
-
-\yearszero{J. Heiland, I.V. Gosea, U.R\"omer, DP, H. Sreekumar, and S. Langer, ``Adaptive rational interpolation and higher-order SVD for low-rank tensor approximation in structural dynamics simulations'', 2025 ECC Proc.}
-
-\yearsminus{DP, R. Hiptmair, and I. Perugia, ``Surrogate modeling of resonant behavior in scattering problems through adaptive rational approximation and sketching'', J. Sci. Comp. 104.}
-
-\yearsplus{2026}{DP, I. V. Gosea, and J. Heiland, ``Barycentric rational approximation for learning the index of a dynamical system from limited data'', J. Sci. Comp. 107.}
-
-\yearsminus{DP, A. Borghi, L. Pieronek, and A. Kleefeld, ``Bifurcations in interior transmission eigenvalues: theory and computation'', SIAM J. Numer. Anal. 64.}
-
-\years{2027}{DP, T. Frachon, and S. Zahedi, ``Accelerating droplet-laden Stokes flow simulations with hierarchical surrogate modeling'', Comput. Methods Appl. Mech. Eng. 464.}
-
-% \subsection*{Pending articles}\startseclist
+% \subsection*{Pending articles}
 
 \section*{Talks and attendance at events}
 
-\subsection*{Presentations at conferences}\startseclist
+\subsection*{Presentations at conferences}
 
-\yearsplus{2019}{DP, F. Nobile, F. Bonizzoni, and I. Perugia, ``A technique for rational model order reduction of parametric problems lacking uniform inf-sup stability'', GAMM Annual Meeting 2019, Vienna (AT).}
+\begin{yeargroup}{2026}
+  \item \me, ``Non-intrusive adaptive ROMs without well-posedness? Greedy rational approximation for resonant problems'', MORe 2026, Milan (IT).
+  \item \me, R. Hiptmair, and I. Perugia, ``Chasing resonances: adaptive rational approximation for Helmholtz problems'', SWEDCOMP 2026, Karlstad (SE).
+  \item \me, R. Hiptmair, and I. Perugia, ``Chasing resonances with adaptive rational approximation and randomized sketching'', Wave-Ned 2026, Delft (NL).
+  \item \me, A. Borghi, A. Kleefeld, and L. Pieronek, ``Detecting and exploiting non-smooth structure in parametric eigenvalue problems'', CMAM 2026, Vienna (AT).
+  \item \me, T. Frachon, and S. Zahedi, ``Accelerating droplet-laden Stokes flow simulations with hierarchical surrogate modeling'', Equadiff 2026, Prague (CZ).
+\end{yeargroup}
 
-\yearszero{DP, F. Nobile, F. Bonizzoni, and I. Perugia, ``A technique for rational model order reduction of parametric problems lacking uniform inf-sup stability'', ICIAM 2019, Valencia (ES).}
+\years{2025}{\me, A. Borghi, A. Kleefeld, and L. Pieronek, ``Approximation of parametric eigenvalues -- with applications to interior transmission eigenvalue problems'', NACONF 25, Glasgow (UK).}
 
-\yearsminus{DP and F. Nobile, ``Interpolatory rational model order reduction of parametric problems lacking uniform inf-sup stability'', \mbox{ENUMATH} 2019, Egmond aan Zee (NL).}
+\begin{yeargroup}{2024}
+  \item \me{} and A. Borghi, ``Adaptive collocation-based approximation of parametric nonlinear eigenproblems'', ECM 2024, Seville (ES).
+  \item \me, F. Nobile, and A. Borghi, ``Adaptive collocation-based approximation of parametric nonlinear eigenproblems'', SIAM UQ24, Trieste (IT).
+\end{yeargroup}
 
-\yearsplus{2021}{DP, F. Nobile, and F. Bonizzoni, ``Non-intrusive model reduction of parametric frequency response problems via minimal rational interpolation'', \mbox{ICOSAHOM} 2020/2021 (virtual), Vienna (AT).}
+\begin{yeargroup}{2023}
+  \item \me, F. Nobile, and A. Borghi, ``Data-driven adaptive approximation of parametric dynamical systems with pole bifurcations'', ENUMATH 2023, Lisbon (PT).
+  \item \me, ``Rational approximation with minimal sampling for Helmholtz-like problems'', ILAS 2023, Madrid (ES).
+  \item \me, F. Nobile, and A. Borghi, ``Non-intrusive surrogate modeling of parametric frequency-response problems'', Math2Product 2023, Taormina (IT).
+  \item \me, M. Nonino, and I. Perugia, ``Geometry-based approximation of waves propagating through complex domains'', 17\textsuperscript{th} Austrian Numerical Analysis Day, Vienna (AT).
+\end{yeargroup}
 
-\yearsminus{DP and F. Nobile, ``Non-intrusive model reduction of parametric frequency-response problems -- with applications to UQ'', SIMAI 2020+2021, Parma (IT).}
+\begin{yeargroup}{2022}
+  \item \me{} and F. Nobile, ``Non-intrusive surrogate modeling of frequency response surfaces via locally adaptive sparse grids'', GIMC SIMAI Young 2022, Pavia (IT).
+  \item \me{} and F. Nobile, ``Inexpensive surrogate modeling of frequency response problems by greedy minimal rational interpolation'', GAMM Annual Meeting 2022, Aachen (DE).
+  \item \me{} and F. Nobile, ``Non-intrusive surrogate modeling of parametric frequency response problems -- With applications in forward UQ'', SIAM UQ22 (virtual), Atlanta (US).
+\end{yeargroup}
 
-\yearsplus{2022}{DP and F. Nobile, ``Non-intrusive surrogate modeling of parametric frequency response problems -- With applications in forward UQ'', SIAM UQ22 (virtual), Atlanta (Georgia, US).}
+\begin{yeargroup}{2021}
+  \item \me{} and F. Nobile, ``Non-intrusive model reduction of parametric frequency-response problems -- with applications to UQ'', SIMAI 2020+2021, Parma (IT).
+  \item \me, F. Nobile, and F. Bonizzoni, ``Non-intrusive model reduction of parametric frequency response problems via minimal rational interpolation'', \mbox{ICOSAHOM} 2020/2021 (virtual), Vienna (AT).
+\end{yeargroup}
 
-\yearszero{DP and F. Nobile, ``Inexpensive surrogate modeling of frequency response problems by greedy minimal rational interpolation'', GAMM Annual Meeting 2022, Aachen (DE).}
+\begin{yeargroup}{2019}
+  \item \me{} and F. Nobile, ``Interpolatory rational model order reduction of parametric problems lacking uniform inf-sup stability'', \mbox{ENUMATH} 2019, Egmond aan Zee (NL).
+  \item \me, F. Nobile, F. Bonizzoni, and I. Perugia, ``A technique for rational model order reduction of parametric problems lacking uniform inf-sup stability'', ICIAM 2019, Valencia (ES).
+  \item \me, F. Nobile, F. Bonizzoni, and I. Perugia, ``A technique for rational model order reduction of parametric problems lacking uniform inf-sup stability'', GAMM Annual Meeting 2019, Vienna (AT).
+\end{yeargroup}
 
-\yearsminus{DP and F. Nobile, ``Non-intrusive surrogate modeling of frequency response surfaces via locally adaptive sparse grids'', GIMC SIMAI Young 2022, Pavia (IT).}
+\subsection*{Posters}
 
-\yearsplus{2023}{DP, M. Nonino, and I. Perugia, ``Geometry-based approximation of waves propagating through complex domains'', 17\textsuperscript{th} Austrian Numerical Analysis Day, Vienna (AT).}
+\years{2022}{\me{} and F. Nobile, ``Non-intrusive adaptive surrogate modeling of parametric frequency-respon\-se problems'', MORe 2022, Berlin (DE).}
 
-\yearszero{DP, F. Nobile, and A. Borghi, ``Non-intrusive surrogate modeling of parametric frequency-response problems'', Math2Product 2023, Taormina (IT).}
+\begin{yeargroup}{2020}
+  \item \me{} and F. Nobile, ``Frequency-domain non-intrusive greedy Model Order Reduction based on minimal rational approximation'', MORSS 2020 (virtual), Lausanne (CH).
+  \item \me{} and F. Nobile, ``Frequency-domain non-intrusive greedy Model Order Reduction based on minimal rational approximation'', SCEE 2020, Eindhoven (NL).
+\end{yeargroup}
 
-\yearszero{DP, ``Rational approximation with minimal sampling for Helmholtz-like problems'', ILAS 2023, Madrid (ES).}
+\begin{yeargroup}{2018}
+  \item F. Bonizzoni, I. Perugia, F. Nobile, and \me, ``An efficient algorithm for Pad\'e-type approximation of the frequency response for the Helmholtz problem'', Swiss Numerics Day 2018, Zurich (CH).
+  \item F. Bonizzoni, I. Perugia, F. Nobile, and \me, ``An efficient algorithm for Pad\'e-type approximation of the frequency response for the Helmholtz problem'', \mbox{MoRePaS} IV, Nantes (FR).
+\end{yeargroup}
 
-\yearsminus{DP, F. Nobile, and A. Borghi, ``Data-driven adaptive approximation of parametric dynamical systems with pole bifurcations'', ENUMATH 2023, Lisbon (PT).}
+\subsection*{Other talks and seminars}
 
-\yearsplus{2024}{DP, F. Nobile, and A. Borghi, ``Adaptive collocation-based approximation of parametric nonlinear eigenproblems'', SIAM UQ24, Trieste (IT).}
+\years{2026}{L. Arvestad and \me, ``Programming courses in the era of AI'', seminar, Physics department teaching seminar, SU, Stockholm (SE).}
 
-\yearsminus{DP and A. Borghi, ``Adaptive collocation-based approximation of parametric nonlinear eigenproblems'', ECM 2024, Seville (ES).}
+\begin{yeargroup}{2025}
+  \item \me, ``Chasing resonances with adaptive rational approximation'', seminar, ZHACM seminar, ETH Zurich, Zurich (CH).
+  \item \me, ``Numerical methods for surrogate modeling'', open-science seminar, Math department staff meeting, SU, Stockholm (SE).
+  \item \me, ``Numerical methods for surrogate modeling'', short seminar, SFG division meeting, KTH, Stockholm (SE).
+\end{yeargroup}
 
-\years{2025}{DP, A. Borghi, A. Kleefeld, and L. Pieronek, ``Approximation of parametric eigenvalues -- with applications to interior transmission eigenvalue problems'', NACONF 25, Glasgow (UK).}
+\years{2024}{\me, ``Adaptive data-driven surrogate modeling of parametric nonlinear eigenproblems'', seminar, NA seminar, KTH, Stockholm (SE).}
 
-\yearsplus{2026}{DP, T. Frachon, and S. Zahedi, ``Accelerating droplet-laden Stokes flow simulations with hierarchical surrogate modeling'', Equadiff 2026, Prague (CZ).}
+\years{2023}{\me, ``Efficient and adaptive rational approximation for parametric dynamical systems'', seminar, CSC seminar, Magdeburg (DE).}
 
-\yearszero{DP, A. Borghi, A. Kleefeld, and L. Pieronek, ``Detecting and exploiting non-smooth structure in parametric eigenvalue problems'', CMAM 2026, Vienna (AT).}
+\begin{yeargroup}{2022}
+  \item \me, ``Can reliable surrogate models for frequency-domain problems be both non-intrusive and cheap to build?'', workshop talk, ``UQ in kinetic and transport equations and in high-frequency wave propagation'' ESI workshop, Vienna (AT).
+  \item \me, ``Surrogate modeling of parametric frequency response problems via locally adaptive sparse grids'', workshop talk, ``Approximation of high-dimensional parametric PDEs in forward UQ'' ESI workshop, Vienna (AT).
+\end{yeargroup}
 
-\yearszero{DP, R. Hiptmair, and I. Perugia, ``Chasing resonances with adaptive rational approximation and randomized sketching'', Wave-Ned 2026, Delft (NL).}
+\years{2021}{\me, ``Matching-based pMOR for dynamical systems'', seminar (virtual), CSQI talks, Lausanne (CH).}
 
-\yearszero{DP, R. Hiptmair, and I. Perugia, ``Chasing resonances: adaptive rational approximation for Helmholtz problems'', SWEDCOMP 2026, Karlstad (SE).}
+\begin{yeargroup}{2020}
+  \item \me, ``Minimal rational approximation: a model reduction tool for parametrized PDEs with resonances'', seminar (virtual), PDE afternoons, Vienna (AT).
+  \item \me, ``Minimal rational approximation'', seminar (virtual), CSQI talks, Lausanne (CH).
+  \item \me, ``From Pad\'e approximation to rational interpolation'', seminar (virtual), CSQI talks, Lausanne (CH).
+  \item \me, ``Pad\'e approximation: a quick overview'', seminar (virtual), CSQI talks, Lausanne (CH).
+\end{yeargroup}
 
-\yearsminus{DP, ``Non-intrusive adaptive ROMs without well-posedness? Greedy rational approximation for resonant problems'', MORe 2026, Milan (IT).}
+\years{2019}{\me{} and F. Nobile, ``Polynomial approximation of resonance manifolds'', short seminar, MATHICSE retreat, Champ\'ery (CH).}
 
-\subsection*{Posters}\startseclist
+\begin{yeargroup}{2018}
+  \item \me, F. Nobile, F. Bonizzoni, and I. Perugia, ``Fast Least-Squares Pad\'e approximation of self-adjoint problems with meromorphic structure'', workshop talk, DRWA, Alba di Canazei (IT).
+  \item \me, F. Nobile, F. Bonizzoni, and I. Perugia, ``Fast Least-Squares Pad\'e approximation of self-adjoint problems with meromorphic structure'', seminar, \mbox{MATHICSE} retreat, Sainte-Croix (CH).
+\end{yeargroup}
 
-\yearsplus{2018}{F. Bonizzoni, I. Perugia, F. Nobile, and DP, ``An efficient algorithm for Pad\'e-type approximation of the frequency response for the Helmholtz problem'', \mbox{MoRePaS} IV, Nantes (FR).}
-
-\yearsminus{F. Bonizzoni, I. Perugia, F. Nobile, and DP, ``An efficient algorithm for Pad\'e-type approximation of the frequency response for the Helmholtz problem'', Swiss Numerics Day 2018, Zurich (CH).}
-
-\yearsplus{2020}{DP and F. Nobile, ``Frequency-domain non-intrusive greedy Model Order Reduction based on minimal rational approximation'', SCEE 2020, Eindhoven (NL).}
-
-\yearsminus{DP and F. Nobile, ``Frequency-domain non-intrusive greedy Model Order Reduction based on minimal rational approximation'', MORSS 2020 (virtual), Lausanne (CH).}
-
-\years{2022}{DP and F. Nobile, ``Non-intrusive adaptive surrogate modeling of parametric frequency-respon\-se problems'', MORe 2022, Berlin (DE).}
-
-\subsection*{Other talks and seminars}\startseclist
-
-\yearsplus{2018}{DP, F. Nobile, F. Bonizzoni, and I. Perugia, ``Fast Least-Squares Pad\'e approximation of self-adjoint problems with meromorphic structure'', seminar, \mbox{MATHICSE} retreat, Sainte-Croix (CH).}
-
-\yearsminus{DP, F. Nobile, F. Bonizzoni, and I. Perugia, ``Fast Least-Squares Pad\'e approximation of self-adjoint problems with meromorphic structure'', workshop talk, DRWA, Alba di Canazei (IT).}
-
-\years{2019}{DP and F. Nobile, ``Polynomial approximation of resonance manifolds'', short seminar, MATHICSE retreat, Champ\'ery (CH).}
-
-\yearsplus{2020}{DP, ``Pad\'e approximation: a quick overview'', seminar (virtual), CSQI talks, Lausanne (CH).}
-
-\yearszero{DP, ``From Pad\'e approximation to rational interpolation'', seminar (virtual), CSQI talks, Lausanne (CH).}
-
-\yearszero{DP, ``Minimal rational approximation'', seminar (virtual), CSQI talks, Lausanne (CH).}
-
-\yearsminus{DP, ``Minimal rational approximation: a model reduction tool for parametrized PDEs with resonances'', seminar (virtual), PDE afternoons, Vienna (AT).}
-
-\years{2021}{DP, ``Matching-based pMOR for dynamical systems'', seminar (virtual), CSQI talks, Lausanne (CH).}
-
-\yearsplus{2022}{DP, ``Surrogate modeling of parametric frequency response problems via locally adaptive sparse grids'', workshop talk, ``Approximation of high-dimensional parametric PDEs in forward UQ'' ESI workshop, Vienna (AT).}
-
-\yearsminus{DP, ``Can reliable surrogate models for frequency-domain problems be both non-intrusive and cheap to build?'', workshop talk, ``UQ in kinetic and transport equations and in high-frequency wave propagation'' ESI workshop, Vienna (AT).}
-
-\years{2023}{DP, ``Efficient and adaptive rational approximation for parametric dynamical systems'', seminar, CSC seminar, Magdeburg (DE).}
-
-\years{2024}{DP, ``Adaptive data-driven surrogate modeling of parametric nonlinear eigenproblems'', seminar, NA seminar, KTH, Stockholm (SE).}
-
-\yearsplus{2025}{DP, ``Numerical methods for surrogate modeling'', short seminar, SFG division meeting, KTH, Stockholm (SE).}
-
-\yearszero{DP, ``Numerical methods for surrogate modeling'', open-science seminar, Math department staff meeting, SU, Stockholm (SE).}
-
-\yearsminus{DP, ``Chasing resonances with adaptive rational approximation'', seminar, ZHACM seminar, ETH Zurich, Zurich (CH).}
-
-\years{2026}{L. Arvestad and DP, ``Programming courses in the era of AI'', seminar, Physics department teaching seminar, SU, Stockholm (SE).}
-
-\subsection*{Attended events}\startseclist
+\subsection*{Attended events}
 
 \years{2018}{``Numerical Analysis of Complex PDE Models in the Sciences'' ESI workshop, Vienna (AT).}
 
 \years{2021}{Swiss Numerics Day 2021, Lausanne (CH).}
 
-\yearsplus{2022}{``Adaptivity, High Dimensionality and Randomness'' ESI workshop, Vienna (AT).}
+\begin{yeargroup}{2022}
+  \item ``Adaptivity, High Dimensionality and Randomness'' ESI workshop, Vienna (AT).
+  \item Austrian Numerical Analysis Day 2022, Linz (AT).
+  \item MCQMC 2022, Linz (AT).
+\end{yeargroup}
 
-\yearszero{Austrian Numerical Analysis Day 2022, Linz (AT).}
+\begin{yeargroup}{2023}
+  \item ``Canonical scattering problems'' INI workshop, Cambridge (UK).
+  \item 2\textsuperscript{nd} SFB International Workshop 2023, Vienna (AT).
+\end{yeargroup}
 
-\yearsminus{MCQMC 2022, Linz (AT).}
+\begin{yeargroup}{2024}
+  \item ``Celebrating Zhaojun Bai's honorary doctorate'' workshop, Stockholm (SE).
+  \item 5\textsuperscript{th} Workshop on Scientific Computing in Sweden, Stockholm (SE).
+\end{yeargroup}
 
-\yearsplus{2023}{``Canonical scattering problems'' INI workshop, Cambridge (GB).}
+\begin{yeargroup}{2025}
+  \item ``Advances in Stochastic Processes and Numerical Analysis - A Marcus Wallenberg Symposium'', Stockholm (SE).
+  \item ``Stabilized and Cut Finite Element Methods -- Celebrating Peter Hansbo'' IML workshop, Stockholm (SE).
+  \item ``Interfaces and Unfitted Discretization Methods'' IML workshop, Stockholm (SE).
+\end{yeargroup}
 
-\yearsminus{2\textsuperscript{nd} SFB International Workshop 2023, Vienna (AT).}
-
-\yearsplus{2024}{``Celebrating Zhaojun Bai's honorary doctorate'' workshop, Stockholm (SE).}
-
-\yearsminus{5\textsuperscript{th} Workshop on Scientific Computing in Sweden, Stockholm (SE).}
-
-\yearsplus{2025}{``Advances in Stochastic Processes and Numerical Analysis - A Marcus Wallenberg Symposium'', Stockholm (SE).}
-
-\yearszero{``Stabilized and Cut Finite Element Methods -- Celebrating Peter Hansbo'' IML workshop, Stockholm (SE).}
-
-\yearsminus{``Interfaces and Unfitted Discretization Methods'' IML workshop, Stockholm (SE).}
-
-\yearsplus{2026}{3\textsuperscript{rd} Digital Futures Young Scientist Conference, Stockholm (SE).}
-
-\yearsminus{17\textsuperscript{th} SeRC Annual Meeting, Liding\"o (SE).}
+\begin{yeargroup}{2026}
+  \item 3\textsuperscript{rd} Digital Futures Young Scientist Conference, Stockholm (SE).
+  \item 17\textsuperscript{th} SeRC Annual Meeting, Liding\"o (SE).
+\end{yeargroup}
 
 %----------------------------------------------------------------------------------------
 %	TEACHING
 %----------------------------------------------------------------------------------------
 
-\section*{Teaching experience}\startseclist
+\section*{Teaching experience}
 
 \years{2017--2021}{As teaching assistant at EPFL (preparation of course and exercise material, preparation and grading of assignments and exams):}
 
-\bgroup
-\setlength{\marginparsep}{-3mm}
+\subyear{2017}{Analyse avanc\'ee I, \textsc{BSc} in Mathematics.}
 
-\yyears{2017}{\hspace{1mm} Analyse avanc\'ee I, \textsc{BSc} in Mathematics.}
+\subyear{2018}{Analyse num\'erique, \textsc{BSc} in Mechanical Engineering.}
 
-\yyears{2018}{\hspace{1mm} Analyse numerique, \textsc{BSc} in Mechanical Engineering.}
+\subyear{2018}{Analyse fonctionnelle, \textsc{BSc} in Mathematics.}
 
-\yyears{2018}{\hspace{1mm} Analyse fonctionnelle, \textsc{BSc} in Mathematics.}
+\subyear{2019}{Introduction to partial differential equations, \textsc{BSc} in Mathematics.}
 
-\yyears{2019}{\hspace{1mm} Introduction to partial differential equations, \textsc{BSc} in Mathematics.}
+\subyear{2021}{Numerical analysis and computational mathematics, \textsc{MSc} in Computational Sciences and Engineering.}
 
-\yyears{2021}{\hspace{1mm} Numerical analysis and computational mathematics, \textsc{MSc} in Computational Sciences and Engineering.}
-
-\yyears{2019--2021}{\hspace{1mm} Parallel and high-performance computing, \textsc{MSc} in Computational Sciences and Engineering.}
-\egroup
+\subyear{2019--2021}{Parallel and high-performance computing, \textsc{MSc} in Computational Sciences and Engineering.}
 
 \smallskip
 
@@ -345,103 +347,104 @@ Thesis: ``Model order reduction based on functional rational approximants for pa
 
 \years{2022--2023}{As university assistant at U Vienna (responsible for the whole course):}
 
-\bgroup
-\setlength{\marginparsep}{-3mm}
+\subyear{2022--2023}{Exercises of Analysis and Linear Algebra 1, \textsc{BSc} in Mathematics.}
 
-\yyears{2022--2023}{\hspace{1mm} Exercises of Analysis and Linear Algebra 1, \textsc{BSc} in Mathematics.}
+\subyear{2023}{Topics in Finite Elements (part of), \textsc{MSc} in Mathematics.}
 
-\yyears{2023}{\hspace{1mm} Topics in Finite Elements (part of), \textsc{MSc} in Mathematics.}
+\subyear{2023}{Exercises of Applied Mathematics, \textsc{BSc} Teacher Training Program in Mathematics.}
 
-\yyears{2023}{\hspace{1mm} Exercises of Applied Mathematics, \textsc{BSc} Teacher Training Program in Mathematics.}
-
-\yyears{2023}{\hspace{1mm} Exercises of Numerical Mathematics, \textsc{BSc} in Mathematics.}
-\egroup
+\subyear{2023}{Exercises of Numerical Mathematics, \textsc{BSc} in Mathematics.}
 
 \smallskip
 
 \years{2024--2025}{As postdoc at KTH (co-responsible for the whole course):}
 
-\bgroup
-\setlength{\marginparsep}{-3mm}
-
-\yyears{2025}{\hspace{1mm} Numerical Methods for Differential Equations II, \textsc{MSc} in Mathematics.}
-\egroup
+\subyear{2025}{Numerical Methods for Differential Equations II, \textsc{MSc} in Mathematics.}
 
 \smallskip
 
 \years{2026--now}{As assistant professor at SU (responsible for the whole course):}
 
-\bgroup
-\setlength{\marginparsep}{-3mm}
+\subyear{2026}{Programming, Numerical Methods and Statistics for Physicists (Programming module only), \textsc{BSc} in Physics and Astrophysics.}
 
-\yyears{2026}{\hspace{1mm} Programming, Numerical Methods and Statistics for Physicists (Programming module only), \textsc{BSc} in Physics and Astrophysics.}
+\subyear{2026}{Computational Mathematics (one module only), \textsc{MSc} in Computational Mathematics.}
 
-\yyears{2026}{\hspace{1mm} Computational Mathematics (one module only), \textsc{MSc} in Computational Mathematics.}
+\subyear{2026}{Advanced research traineeship in Computational Mathematics I/II, \textsc{MSc} in Computational Mathematics.}
 
-\yyears{2026}{\hspace{1mm} Advanced research traineeship in Computational Mathematics I/II, \textsc{MSc} in Computational Mathematics.}
-\egroup
-
-\subsection*{Supervision and service on grading committees}\startseclist
+\subsection*{Supervision and service on grading committees}
 
 \years{2019}{Supervision of \textsc{BSc} thesis: ``Approximation num\'erique du spectre des op\'erateurs elliptiques d'ordre deux'' by T. Chanay, EPFL.}
 
 \years{2022}{Supervision of \textsc{MSc} project: ``Minimal rational approximation for time-harmonic Maxwell's equations'' by F. Matti, EPFL.}
 
-\yearsplus{2025}{Supervision of \textsc{MSc} thesis: ``Kolmogorov Arnold Networks for differential applications within atmospheric modelling'' by S. Vogel Hauger, KTH.}
-
-\yearsminus{Assessment of \textsc{MSc} thesis: ``Utilizing multibeam bathymetry data in 3D-mesh generation for finite element simulations of glacier-fjord circulation'' by V. B\"acklin, SU.}
+\begin{yeargroup}{2025}
+  \item Supervision of \textsc{MSc} thesis: ``Kolmogorov Arnold Networks for differential applications within atmospheric modelling'' by S. Vogel Hauger, KTH.
+  \item Assessment of \textsc{MSc} thesis: ``Utilizing multibeam bathymetry data in 3D-mesh generation for finite element simulations of glacier-fjord circulation'' by V. B\"acklin, SU.
+\end{yeargroup}
 
 \years{2026}{Half-time assessment of \textsc{PhD} project: ``Beyond exchangeability in conformal prediction'' by J. Hallberg Szabadv\'ary, JU.}
 
-\subsection*{Teaching education}\startseclist
+\subsection*{Teaching education}
 
-\yearsplus{2023}{``When to Teach What? - Sequencing Course Content and Assignments'', Center for Teaching and Learning, University of Vienna.}
+\begin{yeargroup}{2023}
+  \item ``When to Teach What? - Sequencing Course Content and Assignments'', Center for Teaching and Learning, University of Vienna.
+  \item ``(Unconscious) Bias at the University'', Center for Training and Development, University of Vienna.
+  \item ``Introduction to Active Learning'', Center for Teaching and Learning, University of Vienna.
+\end{yeargroup}
 
-\yearszero{``(Unconscious) Bias at the University'', Center for Training and Development, University of Vienna.}
-
-\yearsminus{``Introduction to Active Learning'', Center for Teaching and Learning, University of Vienna.}
+\begin{yeargroup}{2026}
+  \item ``Professional development course 1: Teaching and Learning'', Centre for the Advancement of University Teaching, Stockholm University.
+  \item ``Encouraging student engagement through interactive lectures'', Centre for the Advancement of University Teaching, Stockholm University.
+  \item ``Interdisciplinarity - Challenges and opportunities for course and program collaborations'', Centre for the Advancement of University Teaching, Stockholm University.
+  \item ``Exploring AI for teaching and assessment - An introduction'', Centre for the Advancement of University Teaching, Stockholm University.
+  \item ``Research supervision - Theory and practice'', Centre for the Advancement of University Teaching, Stockholm University.
+\end{yeargroup}
 
 \smallskip
 
-\section*{Other service}\startseclist
+\section*{Other service}
 
-\yearsplus{2020}{Organizer of the Model Order Reduction Summer School 2020 (virtual event).}
-
-\yearsminus{Referee for scientific journals: ``Advances in Computational Mathematics''.}
+\begin{yeargroup}{2020}
+  \item Organizer of the Model Order Reduction Summer School 2020 (virtual event).
+  \item Referee for scientific journals: ``Advances in Computational Mathematics''.
+\end{yeargroup}
 
 \years{2022}{Referee for scientific journals: ``Journal of Computational Physics''.}
 
-\yearsplus{2023}{Chairperson for ``Data-driven reduced order modelling and surrogates with applications in complex multi-physics systems'' mini-symposium at M2P 2023.}
+\begin{yeargroup}{2023}
+  \item Chairperson for ``Data-driven reduced order modelling and surrogates with applications in complex multi-physics systems'' mini-symposium at M2P 2023.
+  \item Organizer of the ``Reducing the irreducible: model reduction for transport-dominated problems'' mini-symposium at ENUMATH 2023.
+  \item Referee for scientific journals: ``Advances in Computational Mathematics'', ``Computational Methods in Applied Mathematics'', ``Journal of Computational Physics'', ``Inverse Problems'', and ``SIAM Journal on Scientific Computing''.
+\end{yeargroup}
 
-\yearszero{Organizer of the ``Reducing the irreducible: model reduction for transport-dominated problems'' mini-symposium at ENUMATH 2023.}
+\begin{yeargroup}{2024}
+  \item Organizer of the ``Methods for stochastic/parametric frequency-domain and spectral problems'' mini-symposium at SIAM UQ24.
+  \item Referee for scientific journals: ``Advances in Computational Mathematics'', ``Applied Mathematics Letters'', ``Computational Methods in Applied Mathematics'', ``IEEE Transactions on Microwave Theory and Techniques'', and ``Mathematics and Computers in Simulation''.
+\end{yeargroup}
 
-\yearsminus{Referee for scientific journals: ``Advances in Computational Mathematics'', ``Computational Methods in Applied Mathematics'', ``Journal of Computational Physics'', ``Inverse Problems'', and ``SIAM Journal of Scientific Computing''.}
+\begin{yeargroup}{2025}
+  \item Organizer of the ``Career development activities for PhDs and postdocs in Math'' series at KTH.
+  \item Referee for scientific journals: ``Applied Mathematics and Computation'', ``IMA Journal of Numerical Analysis'', ``Journal of Computational Physics'', ``Journal of Scientific Computing'', and ``23rd European Control Conference''.
+\end{yeargroup}
 
-\yearsplus{2024}{Organizer of the ``Methods for stochastic/parametric frequency-domain and spectral problems'' mini-symposium at SIAM UQ24.}
+\begin{yeargroup}{2026}
+  \item Organizer of the ``Recent advances in computational uncertainty quantification for complex PDEs'' mini-symposium at CMAM 2026.
+  \item Organizer of the ``Advances in linear algebra and surrogate modeling for scattering problems'' mini-symposium at Wave-Ned 2026.
+  \item Organizer of the ``Rational approximation as an effective tool for tackling practical problems'' mini-symposium at DMV Annual Meeting 2026.
+  \item Referee for scientific journals: ``Applied Mathematics and Computation'', ``IMA Journal of Numerical Analysis'', ``Linear Algebra and Its Applications'', ``Numerical Algorithms'', ``Numerische Mathematik'', ``Research in the Mathematical Sciences'', and ``SIAM Journal on Scientific Computing''.
+\end{yeargroup}
 
-\yearsminus{Referee for scientific journals: ``Advances in Computational Mathematics'', ``Applied Mathematics Letters'', ``Computational Methods in Applied Mathematics'', ``IEEE Transactions on Microwave Theory and Techniques'', and ``Mathematics and Computers in Simulation''.}
+\begin{yeargroup}{2024--now}
+  \item Editorial board member of ``Examples and Counterexamples''.
+  \item Chair of the Numerical Analysis seminar series at KTH\&SU.
+\end{yeargroup}
 
-\yearsplus{2025}{Organizer of the ``Career development activities for PhDs and postdocs in Math'' series at KTH.}
+\begin{yeargroup}{2026--now}
+  \item Chair of the Computational Mathematics seminar series at SU.
+  \item Program responsible (\textit{programansvarig}) for the Bachelor's Programme in Mathematics and Computer Science at SU.
+\end{yeargroup}
 
-\yearsminus{Referee for scientific journals: ``Applied Mathematics and Computation'', ``IMA Journal of Numerical Analysis'', ``Journal of Computational Physics'', ``Journal of Scientific Computing'', and ``23rd European Control Conference''.}
-
-\years{2026}{Organizer of the ``Recent advances in computational uncertainty quantification for complex PDEs'' mini-symposium at CMAM 2026.}
-
-\yearszero{Organizer of the ``Advances in linear algebra and surrogate modeling for scattering problems'' mini-symposium at Wave-Ned 2026.}
-
-\yearszero{Organizer of the ``Rational approximation as an effective tool for tackling practical problems'' mini-symposium at DMV Annual Meeting 2026.}
-
-\yearsminus{Referee for scientific journals: ``Applied Mathematics and Computation'', ``IMA Journal of Numerical Analysis'', ``Linear Algebra and Its Applications'', ``Numerical Algorithms'', ``Numerische Matematik'', ``Research in the Mathematical Sciences'', and ``SIAM Journal of Scientific Computing''.}
-
-\yearsplus{2024--now}{Editorial board member of ``Examples and Counterexamples''.}
-
-\yearsminus{Chair of the Numerical Analysis seminar series at KTH\&SU.}
-
-\yearsplus{2026--now}{Chair of the Computational Mathematics seminar series at SU.}
-
-\yearsminus{Program responsible (\textit{programansvarig}) for the Bachelor's Programme in Mathematics and Computer Science at SU.}
-
-\section*{Computer skills}\startseclist
+\section*{Computer skills}
 
 \years{Advanced}{MATLAB, C/C++, OpenMP, MPI, Python, \LaTeX.}
 
@@ -453,7 +456,7 @@ Thesis: ``Model order reduction based on functional rational approximants for pa
 %	LANGUAGES SECTION
 %----------------------------------------------------------------------------------------
 
-\section*{Languages}\startseclist
+\section*{Languages}
 
 \begin{minipage}[t]{.45\textwidth}
 \begin{tabular}{rl}
